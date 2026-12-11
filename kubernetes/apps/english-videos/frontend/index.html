@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Videos Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 English Videos Hub</h1>
+            <p class="subtitle">Vídeos de inglês organizados por nível</p>
+        </header>
+
+        <div class="controls">
+            <div class="filters">
+                <label class="filter-label">Filtrar por nível:</label>
+                <div class="level-filters">
+                    <label class="level-btn">
+                        <input type="checkbox" id="filter-a0" value="a0" checked>
+                        <span>A0</span>
+                    </label>
+                    <label class="level-btn">
+                        <input type="checkbox" id="filter-a1" value="a1" checked>
+                        <span>A1</span>
+                    </label>
+                    <label class="level-btn">
+                        <input type="checkbox" id="filter-a2" value="a2" checked>
+                        <span>A2</span>
+                    </label>
+                    <label class="level-btn">
+                        <input type="checkbox" id="filter-b1" value="b1" checked>
+                        <span>B1</span>
+                    </label>
+                    <label class="level-btn">
+                        <input type="checkbox" id="filter-b2" value="b2" checked>
+                        <span>B2</span>
+                    </label>
+                    <label class="level-btn">
+                        <input type="checkbox" id="filter-c1" value="c1" checked>
+                        <span>C1</span>
+                    </label>
+                    <label class="level-btn">
+                        <input type="checkbox" id="filter-c2" value="c2" checked>
+                        <span>C2</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Buscar por título ou criador...">
+            </div>
+
+            <div class="view-toggle">
+                <label>
+                    <input type="checkbox" id="show-watched">
+                    Mostrar apenas não assistidos
+                </label>
+            </div>
+
+            <div class="stats">
+                <span id="total-videos">0</span> vídeos | 
+                <span id="watched-count">0</span> assistidos
+            </div>
+        </div>
+
+        <div id="videos-container" class="videos-grid">
+            <!-- Vídeos serão inseridos aqui pelo JavaScript -->
+        </div>
+
+        <div id="no-results" class="no-results" style="display: none;">
+            <p>Nenhum vídeo encontrado com os filtros selecionados.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

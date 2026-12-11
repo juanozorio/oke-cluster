@@ -1,0 +1,23 @@
+# english-videos hub gerenciado pelo ArgoCD
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: english-videos
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/juanozorio/oke-cluster.git
+    targetRevision: master
+    path: kubernetes/apps/english-videos/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: english-videos
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
