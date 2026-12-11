@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: ttl.sh/english-videos-1796949182:24h
+        image: docker.io/juanozorio/english-videos:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 3000

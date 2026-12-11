@@ -1,23 +1,13 @@
-FROM node:20-alpine
-
-# Diretório de trabalho
-WORKDIR /app
-
-# Copia os arquivos da aplicação
-COPY index.html .
-COPY style.css .
-COPY app.js .
+# Multi-stage build para imagem menor
+FROM node:20-alpine AS builder
+WORKDIR /build
 COPY videos.json .
-COPY server.js .
+RUN node -e "fs=require('fs');fs.writeFileSync('v.json',JSON.stringify(JSON.parse(fs.readFileSync('videos.json'))))"
 
-# Cria diretório para dados persistentes
-RUN mkdir -p /data && \
-    echo '{"watched":[]}' > /data/watched.json
-
-# Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://localhost:3000/health || exit 1
-
+FROM node:20-alpine
+WORKDIR /app
+COPY --from=builder /build/v.json videos.json
+COPY server.js index.html style.css app.js ./
+RUN mkdir -p /data && echo '{"watched":[]}' > /data/watched.json
 EXPOSE 3000
-
-CMD ["node", "server.js"]
+CMD ["node","server.js"]
